@@ -10,8 +10,8 @@ vim.keymap.set("n", "<C-j>", splits and splits.move_cursor_down or "<Cmd>wincmd 
 vim.keymap.set("n", "<C-k>", splits and splits.move_cursor_up or "<Cmd>wincmd k<CR>", { desc = "Focus window above" })
 vim.keymap.set("n", "<C-l>", horizontal.l, { desc = "Focus window to the right" })
 
-vim.keymap.set("n", "H", "<Cmd>tabprevious<CR>", { desc = "Previous tab" })
-vim.keymap.set("n", "L", "<Cmd>tabnext<CR>", { desc = "Next tab" })
+vim.keymap.set("n", "H", "<Cmd>BufferLineCyclePrev<CR>", { desc = "Previous buffer" })
+vim.keymap.set("n", "L", "<Cmd>BufferLineCycleNext<CR>", { desc = "Next buffer" })
 vim.keymap.set("n", "<C-S-h>", "<Cmd>tabmove -1<CR>", { desc = "Move tab left" })
 vim.keymap.set("n", "<C-S-l>", "<Cmd>tabmove +1<CR>", { desc = "Move tab right" })
 

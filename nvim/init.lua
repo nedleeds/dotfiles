@@ -1,4 +1,6 @@
 require("config.options")
+require("config.autocmds")
+require("plugins.kanagawa")
 require("plugins.smart-splits")
 require("config.keymaps")
 require("plugins.fzf-lua")
