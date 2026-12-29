@@ -17,9 +17,11 @@ require("oil").setup({
     ["<C-l>"] = false,
     h = { "actions.parent", mode = "n" },
     l = { "actions.select", mode = "n" },
-    q = { "actions.close", mode = "n" },
+    qq = { "actions.close", mode = "n" },
     ["<Esc>"] = { "actions.close", mode = "n" },
     ["<C-[>"] = { "actions.close", mode = "n" },
+    ["<C-d>"] = { "actions.preview_scroll_down", mode = "n" },
+    ["<C-u>"] = { "actions.preview_scroll_up", mode = "n" },
   },
   view_options = {
     show_hidden = true,
@@ -28,6 +30,9 @@ require("oil").setup({
     border = "rounded",
     max_width = 200,
     preview_split = "right",
+  },
+  preview_win = {
+    preview_method = "scratch",
   },
 })
 
