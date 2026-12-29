@@ -13,6 +13,8 @@ require("oil").setup({
     { "mtime", highlight = "Keyword" },
   },
   keymaps = {
+    ["<C-h>"] = false,
+    ["<C-l>"] = false,
     h = { "actions.parent", mode = "n" },
     l = { "actions.select", mode = "n" },
     q = { "actions.close", mode = "n" },

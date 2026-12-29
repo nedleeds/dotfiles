@@ -48,21 +48,40 @@ prefix = "ctrl+a"
 split_vertical = "prefix+backslash"
 split_horizontal = "prefix+minus"
 
-# Tmux-style direct Ctrl+h/j/k/l pane navigation.
-# Herdr allows one shortcut per action, so prefix+h/j/k/l is replaced.
-focus_pane_left = "ctrl+h"
-focus_pane_down = "ctrl+j"
-focus_pane_up = "ctrl+k"
-focus_pane_right = "ctrl+l"
+# Direct Ctrl+h/j/k/l is routed by the Smart Splits actions below.
+focus_pane_left = "prefix+left"
+focus_pane_down = "prefix+down"
+focus_pane_up = "prefix+up"
+focus_pane_right = "prefix+right"
 
-# Tmux: Ctrl+Shift+h/j/k/l resize; Ctrl+Alt+h/l reorder windows.
-resize_pane_left = "ctrl+shift+h"
+# Leave Ctrl+Shift+h/l free for moving Neovim tabs.
+resize_pane_left = "prefix+shift+h"
 resize_pane_down = "ctrl+shift+j"
 resize_pane_up = "ctrl+shift+k"
-resize_pane_right = "ctrl+shift+l"
+resize_pane_right = "prefix+shift+l"
 move_tab_previous = "ctrl+alt+h"
 move_tab_next = "ctrl+alt+l"
 
 # Tmux: prefix + r reloads the configuration.
 reload_config = "prefix+r"
 resize_mode = "prefix+shift+r"
+
+[[keys.command]]
+key = "ctrl+h"
+type = "plugin_action"
+command = "smart-splits-backend-herdr.left"
+
+[[keys.command]]
+key = "ctrl+j"
+type = "plugin_action"
+command = "smart-splits-backend-herdr.down"
+
+[[keys.command]]
+key = "ctrl+k"
+type = "plugin_action"
+command = "smart-splits-backend-herdr.up"
+
+[[keys.command]]
+key = "ctrl+l"
+type = "plugin_action"
+command = "smart-splits-backend-herdr.right"

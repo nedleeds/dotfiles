@@ -1,4 +1,6 @@
 require("config.options")
+require("plugins.smart-splits")
+require("config.keymaps")
 require("plugins.fzf-lua")
 require("plugins.oil")
 require("plugins.render-markdown")
