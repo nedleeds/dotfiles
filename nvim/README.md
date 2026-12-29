@@ -95,4 +95,4 @@
 ### Git commits
 
 - plugin: `snacks.nvim`
-- `;g`: open Lazygit in a float. `q`: return to Neovim.
+- `;g`: open Lazygit in a float with theme-matched borders. `q`: return to Neovim.
