@@ -15,8 +15,21 @@ vim.keymap.set("n", "L", "<Cmd>BufferLineCycleNext<CR>", { desc = "Next buffer" 
 vim.keymap.set("n", "<C-S-h>", "<Cmd>tabmove -1<CR>", { desc = "Move tab left" })
 vim.keymap.set("n", "<C-S-l>", "<Cmd>tabmove +1<CR>", { desc = "Move tab right" })
 
-vim.keymap.set("n", "qq", "<Cmd>tabclose<CR>", { desc = "Close current tab" })
-vim.keymap.set("n", "qo", "<Cmd>tabonly<CR>", { desc = "Close other tabs" })
+vim.keymap.set("n", "qq", function()
+  if vim.bo.buftype == "quickfix" then
+    vim.cmd.close()
+  else
+    require("snacks").bufdelete()
+  end
+end, { desc = "Close current buffer or quickfix window" })
+
+vim.keymap.set("n", "qo", function()
+  require("snacks").bufdelete.other()
+end, { desc = "Close other buffers" })
+
+vim.keymap.set("n", "gl", function()
+  vim.diagnostic.open_float({ scope = "line" })
+end, { desc = "Show diagnostics on this line" })
 
 vim.keymap.set("n", "<Esc>", "<Cmd>nohlsearch<CR>", { desc = "Clear search highlights" })
 vim.keymap.set("n", "<C-[>", "<Cmd>nohlsearch<CR>", { desc = "Clear search highlights" })

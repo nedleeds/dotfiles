@@ -8,7 +8,7 @@ codediff.setup({
   keymaps = {
     view = {
       focus_explorer = false,
-      quit = false,
+      quit = "qq",
       next_hunk = "<C-n>",
       prev_hunk = "<C-p>",
     },

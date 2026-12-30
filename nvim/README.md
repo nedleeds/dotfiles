@@ -1,98 +1,166 @@
 # Neovim config
 
-## Prerequisites
+## Setup
 
-| Tool | Purpose |
-| --- | --- |
-| Neovim 0.13 | Runs this config |
-| `git` | Plugin installation and Git workflows |
-| `fzf`, `rg` | File and text search |
-| `fd` (optional) | Faster filename search |
-| `curl` or `wget` | First-time CodeDiff library download |
-| `lazygit` (optional) | Floating Git UI |
-| Nerd Font (optional) | File icons |
+- Required: Neovim 0.13, `git`, `fzf`, `rg`.
+- Optional: `fd`, `lazygit`, Nerd Font.
+- CodeDiff needs `curl` or `wget` on first use.
+- Config path (`:echo stdpath('config')`):
+  - macOS/Linux: `~/.config/nvim`
+  - Windows: `%LOCALAPPDATA%\nvim`
+- Start Neovim to install plugins. Check with `nvim --headless +qa`.
 
-## Directory structure
-
-```text
-.
-├── .fzf-lua.ignore
-├── .gitignore
-├── README.md
-├── init.lua
-└── lua/
-    ├── config/
-    │   ├── autocmds.lua
-    │   ├── keymaps.lua
-    │   └── options.lua
-    └── plugins/
-        ├── bufferline.lua
-        ├── codediff.lua
-        ├── fzf-lua.lua
-        ├── kanagawa.lua
-        ├── lazygit.lua
-        ├── oil.lua
-        ├── render-markdown.lua
-        └── smart-splits.lua
-```
-
-## Editor
+## Step 1. Editor basics
 
 - Leader: `Space`. System clipboard, four-space indents, relative line numbers.
-- Highlight the cursor line only in the focused window.
-- Search: smart case. `Esc` / `Ctrl-[` clears highlights.
-- Windows: `Ctrl-h/j/k/l` to move left/down/up/right.
-- Buffers: `Shift-h/l` to switch.
-- Tabs: `gT/gt` to switch, `Ctrl-Shift-h/l` to reorder, `qq` to close, `qo` to close others.
+- Cursor line follows focus or the Quickfix preview.
+- Smart-case search. `Esc` / `Ctrl-[`: clear search highlights.
 
-## Plugins
+## Step 2. Window and tab navigation
 
-### Colorscheme
+- `h/j/k/l`: move the cursor. `Ctrl-h/j/k/l`: move between windows.
+- `H` / `L`: previous/next buffer. `J` / `K`: Neovim defaults.
+- `gT` / `gt`: switch tabs. `Ctrl-Shift-h/l`: reorder tabs.
+- `qq`: close current buffer or quickfix window. `qo`: close other buffers.
+- `q{register}`: record a macro. `:tabclose` / `:tabonly`: close tabs.
 
-- plugin: `kanagawa.nvim`
-- Theme: Kanagawa Wave with transparent editor, gutter, and floating windows.
+#### macOS only
 
-### Window navigation
+- **`smart-splits.nvim`:** stop at the outer edge.
+- **`smart-splits-backend-herdr`:** use the same window keys across panes inside Herdr.
 
-- plugin: `smart-splits.nvim`
-- plugin: `smart-splits-backend-herdr`
-- macOS only. Needed when sharing `Ctrl-h/j/k/l` with Herdr or another terminal.
+## Step 3. File search
 
-### Bufferline
+### `fzf-lua`
 
-- plugin: `bufferline.nvim`
-- Inactive buffers are transparent; the active buffer has a charcoal background. Hidden when one buffer is open.
+- `Space f f`: find files. `Space f g`: search text from `:pwd`.
+- `Space f d`: search diagnostics in the current file.
+- `Ctrl-d/u`: scroll preview. Icons off.
+- Text search includes hidden files. Both searches use `.fzf-lua.ignore`.
 
-### File search
+## Step 4. File explorer
 
-- plugin: `fzf-lua`
-- `Space f f` finds files; `Space f g` searches text. Both start from `:pwd`.
-- `Ctrl-d/u` scrolls the preview. Hidden files are included; ignore rules are respected.
+### `oil.nvim`
 
-### File explorer
+- `Space e`: floating explorer with a right-hand preview.
+- Show hidden files, permissions, size, and modification time.
+- `j/k`: move. `h/l`: parent/open. `Ctrl-d/u`: scroll preview.
+- `qq` / `Esc`: close.
 
-- plugin: `oil.nvim`
-- plugin: `mini.icons`
-- `Space e`: floating explorer with live preview on the right.
-- `j/k`: move. `h/l`: parent/open. `Ctrl-d/u`: scroll preview. `qq` / `Esc`: close.
-- Shows hidden files, icons, permissions, size, and modification time.
+### `mini.icons`
 
-### Markdown
+- File icons for Oil and Bufferline.
 
-- plugin: `render-markdown.nvim`
-- Inline headings, lists, tables, and compact code blocks.
-- Toggle with `:RenderMarkdown toggle`.
+## Step 5. Markdown and syntax
 
-### Git review
+### `render-markdown.nvim`
 
-- plugin: `codediff.nvim`
-- `Space d v`: review changes. `j/k` in the file list previews each diff.
-- `Ctrl-n/p`: next/previous change. `Ctrl-d/u`: one line down/up. `Ctrl-h/l`: switch diff sides and align the cursor.
-- `-`: stage/unstage a file. `Space h s/u`: stage/unstage a hunk. `gS`: switch staged/unstaged view.
-- `Space d h`: file history. `Space d H`: repo history. `qq`: close.
-- First use may download the diff library via `curl` or `wget`.
+- Color-coded H1–H6, custom bullets, fixed sign column.
+- Compact code blocks. Apricot inline code on dark gray.
+- `:RenderMarkdown toggle`: toggle rendering.
 
-### Git commits
+### Built-in Tree-sitter
 
-- plugin: `snacks.nvim`
-- `;g`: open Lazygit in a float with theme-matched borders. `q`: return to Neovim.
+- Installed parsers start automatically. Lua and Markdown are bundled.
+- JSONC and JSONL reuse `json`.
+- [Sample fences](scripts/fixtures/treesitter.md): check highlighting with `:Inspect`.
+
+### `nvim-treesitter` (optional installer)
+
+- Requires CLI 0.26.1+, a C compiler, `curl`, and `tar`.
+- [Installer setup](https://github.com/nvim-treesitter/nvim-treesitter/tree/main)
+
+| OS | Build tools |
+| --- | --- |
+| macOS | `xcode-select --install`, `brew install tree-sitter-cli` |
+| Linux | `tree-sitter-cli` and GCC or Clang |
+| Windows x64 | `scoop install tree-sitter mingw`; set `$env:CC = 'gcc'` |
+
+```vim
+:TSInstall python rust powershell bash toml json javascript typescript tsx html css go
+:TSInstall yaml dockerfile make sql ini git_config gitignore gitcommit
+```
+
+- Prebuilt parsers need no build tools. Match OS, CPU, and parser ABI.
+- Use `stdpath('data') .. '/site'`: binaries in `parser/`, queries in `queries/<language>/`.
+- Native Windows and WSL need separate builds.
+
+## Step 6. Git review
+
+### `codediff.nvim`
+
+- `Space d v`: review changes. `j/k`: preview files.
+- `Ctrl-n/p`: next/previous hunk. `Ctrl-d/u`: move one line.
+- `Ctrl-h/l`: switch diff sides and align the cursor.
+- `-`: stage/unstage file. `Space h s/u`: stage/unstage hunk. `gS`: switch views.
+- `Space d h`: file history. `Space d H`: repo history. `qq`: close review.
+
+## Step 7. Git commits
+
+### `snacks.nvim` — Lazygit
+
+- `;g`: open Lazygit in a float. `q`: return to Neovim.
+- Borders match the editor theme.
+
+## Step 8. UI
+
+### `kanagawa.nvim`
+
+- Wave theme. Transparent editor, gutter, and floats.
+- Lua properties and YAML keys use the base text color.
+
+### `bufferline.nvim`
+
+- Active buffer on charcoal; other buffers transparent.
+- Apricot `●` marks unsaved buffers.
+- Hidden for one buffer.
+
+### `lualine.nvim`
+
+- One transparent statusline: mode, Git branch, line and column.
+- Only the mode label has a charcoal background.
+- Shows the unsaved dot when Bufferline is hidden.
+
+### `snacks.nvim` — Notifier and Picker
+
+- `vim.notify()` opens a popup. `;n`: search notification history.
+- `;m`: search native `:messages`. `:` stays native.
+- `Ctrl-l` / `Enter`: focus preview. `Ctrl-h`: return to list.
+- `v` / `V`, then `y`: copy preview text.
+
+## Step 9. Language servers
+
+### `nvim-lspconfig`
+
+- Lua: install `lua-language-server` (macOS: `brew install lua-language-server`).
+- Rust: install `rust-analyzer` (`rustup component add rust-analyzer`).
+- Python: `uv tool install "pyright[nodejs]"` (types) and `uv tool install ruff` (lint).
+- TypeScript / JavaScript (including TSX / JSX): `npm install -g typescript typescript-language-server`.
+- JSON / JSONC: `npm install -g vscode-langservers-extracted`.
+- C / C++: install `clangd`. On macOS, run `brew install llvm` and add `$(brew --prefix llvm)/bin` to `PATH`.
+  Use `compile_commands.json` for project flags and includes.
+- Servers on `PATH` attach automatically. Check with `:checkhealth vim.lsp`. No Mason required.
+
+| Key | Action |
+| --- | --- |
+| `K` | Hover |
+| `gd` | Jump to a definition or preview multiple results in Quickfix |
+| `grr` | Preview references; prefer the current line if listed |
+| `grn` / `gra` | Rename / code action |
+| `Ctrl-n/p` | Browse Quickfix previews or completion items |
+| `[d` / `]d` | Previous / next diagnostic |
+| `gl` | Show diagnostics on the current line |
+| `Ctrl-y` | Accept completion |
+
+Ruff reports unused imports and variables. Tree-sitter handles syntax colors. No format on save.
+
+### LSP smoke test
+
+Manual fixtures: `scripts/fixtures/lsp/`. Errors are intentional. Try `]d` and `gl` on errors, and `K`, `gd`, and `grr` on marked calls.
+
+```sh
+nvim --headless -u NONE -i NONE -l scripts/lsp-smoke.lua
+```
+
+Run from `nvim/`. Tests use temporary Lua, Rust, and Python projects. They cover LSP navigation, Quickfix previews, completion settings, and Python diagnostics.
+Missing servers are skipped. Append `lua`, `rust`, or `python` to test one language.

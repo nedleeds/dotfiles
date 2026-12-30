@@ -24,3 +24,4 @@ require("fzf-lua").setup({
 
 vim.keymap.set("n", "<leader>ff", "<Cmd>FzfLua files<CR>", { desc = "Find workspace files" })
 vim.keymap.set("n", "<leader>fg", "<Cmd>FzfLua live_grep<CR>", { desc = "Search workspace text" })
+vim.keymap.set("n", "<leader>fd", "<Cmd>FzfLua diagnostics_document<CR>", { desc = "Find diagnostics in current file" })

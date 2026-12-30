@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "jsx": "preserve",
+    "moduleDetection": "force"
+  },
+  "include": ["smoke-*.ts", "smoke-*.tsx", "smoke-*.js", "smoke-*.jsx"]
+}

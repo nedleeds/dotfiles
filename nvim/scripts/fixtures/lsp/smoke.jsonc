@@ -1,0 +1,5 @@
+{
+  // JSONC allows this comment and trailing commas.
+  "editor": "Neovim",
+  "enabled": ,
+}
