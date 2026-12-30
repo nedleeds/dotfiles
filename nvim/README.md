@@ -121,7 +121,9 @@
 - Only the mode label has a charcoal background.
 - Shows the unsaved dot when Bufferline is hidden.
 
-### `snacks.nvim` — Notifier and Picker
+### `snacks.nvim` — Indent, Notifier, and Picker
+
+- Muted indent guides appear only in the cursor's current scope.
 
 - `vim.notify()` opens a popup. `;n`: search notification history.
 - `;m`: search native `:messages`. `:` stays native.
@@ -149,7 +151,7 @@
 | `grn` / `gra` | Rename / code action |
 | `Ctrl-n/p` | Browse Quickfix previews or completion items |
 | `[d` / `]d` | Previous / next diagnostic |
-| `gl` | Show diagnostics on the current line |
+| `gl` | Show current-line diagnostics in a rounded, transparent popup |
 | `Ctrl-y` | Accept completion |
 
 Ruff reports unused imports and variables. Tree-sitter handles syntax colors. No format on save.

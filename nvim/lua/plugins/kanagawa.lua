@@ -21,6 +21,8 @@ require("kanagawa").setup({
       PmenuThumb = { bg = p.sumiInk6 },
       LspHoverTitle = { fg = p.springGreen, bg = "NONE", bold = true },
       QuickFixLine = { bg = p.sumiInk4 },
+      SnacksIndent = { fg = p.sumiInk5 },
+      SnacksIndentScope = { fg = p.sumiInk6 },
       ["@property.lua"] = { fg = text },
       ["@property.yaml"] = { fg = text },
     }

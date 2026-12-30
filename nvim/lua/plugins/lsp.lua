@@ -29,6 +29,15 @@ vim.opt.pumborder = "rounded"
 vim.opt.pumheight = 8
 vim.opt.pummaxwidth = 64
 
+vim.diagnostic.config({
+  float = {
+    border = "rounded",
+    title = { { " Diagnostics ", "LspHoverTitle" } },
+    title_pos = "left",
+    header = "",
+  },
+})
+
 local group = vim.api.nvim_create_augroup("UserLsp", { clear = true })
 
 vim.api.nvim_create_autocmd("WinNew", {

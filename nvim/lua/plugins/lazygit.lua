@@ -4,6 +4,7 @@ local snacks = require("snacks")
 vim.fn.mkdir(vim.fn.stdpath("cache"), "p")
 
 snacks.setup({
+  indent = { enabled = true, indent = { only_scope = true } },
   notifier = { enabled = true },
   picker = { enabled = true },
   lazygit = {
