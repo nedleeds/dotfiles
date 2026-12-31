@@ -13,7 +13,6 @@
 ## Step 1. Editor basics
 
 - Leader: `Space`. System clipboard, four-space indents, relative line numbers.
-- Pause after a key prefix such as `Space` or `g` to see available shortcuts. `Space ?` lists global and buffer-local Normal-mode shortcuts. Scroll with `Ctrl-d/u`.
 - Cursor line follows focus or the Quickfix preview.
 - Smart-case search. `Esc` / `Ctrl-[`: clear search highlights.
 
