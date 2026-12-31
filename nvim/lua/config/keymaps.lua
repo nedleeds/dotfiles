@@ -5,6 +5,9 @@ local horizontal = {
   l = splits and splits.move_cursor_right or function() vim.cmd.wincmd("l") end,
 }
 
+vim.keymap.set("n", "x", '"_x', { desc = "Delete character without changing clipboard" })
+vim.keymap.set({ "n", "x" }, "<leader>d", '"_d', { desc = "Delete without changing clipboard" })
+
 vim.keymap.set("n", "<C-h>", horizontal.h, { desc = "Focus window to the left" })
 vim.keymap.set("n", "<C-j>", splits and splits.move_cursor_down or "<Cmd>wincmd j<CR>", { desc = "Focus window below" })
 vim.keymap.set("n", "<C-k>", splits and splits.move_cursor_up or "<Cmd>wincmd k<CR>", { desc = "Focus window above" })

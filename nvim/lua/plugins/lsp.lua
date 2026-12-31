@@ -126,14 +126,14 @@ vim.api.nvim_create_autocmd("LspAttach", {
         vim.lsp.buf.hover({
           border = "rounded",
           title = { { " Hover ", "LspHoverTitle" } },
-          max_width = 72,
+          max_width = 96,
           max_height = 16,
         })
       end, { buffer = event.buf, desc = "Show hover documentation" })
     end
 
     if client:supports_method("textDocument/definition") then
-      vim.keymap.set("n", "gd", function()
+      local function goto_definition()
         local win = vim.api.nvim_get_current_win()
         local from = vim.fn.getpos(".")
         from[1] = vim.api.nvim_get_current_buf()
@@ -151,11 +151,14 @@ vim.api.nvim_create_autocmd("LspAttach", {
             end
           end,
         })
-      end, { buffer = event.buf, desc = "Go to definition" })
+      end
+      local opts = { buffer = event.buf, desc = "Go to definition" }
+      vim.keymap.set("n", "gd", goto_definition, opts)
+      vim.keymap.set("n", "<leader>gd", goto_definition, opts)
     end
 
     if client:supports_method("textDocument/references") then
-      vim.keymap.set("n", "grr", function()
+      local function preview_references()
         local bufnr = vim.api.nvim_get_current_buf()
         local line = vim.api.nvim_win_get_cursor(0)[1]
         vim.lsp.buf.references(nil, {
@@ -171,12 +174,15 @@ vim.api.nvim_create_autocmd("LspAttach", {
             require("config.quickfix").open_preview(index)
           end,
         })
-      end, { buffer = event.buf, desc = "Show and preview references" })
+      end
+      local opts = { buffer = event.buf, desc = "Show and preview references" }
+      vim.keymap.set("n", "grr", preview_references, opts)
+      vim.keymap.set("n", "<leader>gr", preview_references, opts)
     end
   end,
 })
 
-for _, server in ipairs({
+local servers = {
   { "lua_ls", "lua-language-server" },
   { "rust_analyzer", "rust-analyzer" },
   { "pyright", "pyright-langserver" },
@@ -184,7 +190,23 @@ for _, server in ipairs({
   { "ts_ls", "typescript-language-server" },
   { "jsonls", "vscode-json-language-server" },
   { "clangd", "clangd" },
-}) do
+}
+
+if vim.fn.has("mac") == 1 then
+  vim.pack.add({
+    "https://github.com/mason-org/mason.nvim.git",
+    "https://github.com/mason-org/mason-lspconfig.nvim.git",
+  })
+  require("mason").setup()
+
+  local server_names = vim.tbl_map(function(server) return server[1] end, servers)
+  require("mason-lspconfig").setup({
+    ensure_installed = server_names,
+    automatic_enable = server_names,
+  })
+end
+
+for _, server in ipairs(servers) do
   if vim.fn.executable(server[2]) == 1 then
     vim.lsp.enable(server[1])
   end

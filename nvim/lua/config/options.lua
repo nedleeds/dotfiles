@@ -3,6 +3,7 @@ vim.g.mapleader = " "
 vim.opt.number = true
 vim.opt.relativenumber = true
 vim.opt.splitright = true
+vim.opt.swapfile = false
 
 vim.opt.smartindent = true
 vim.opt.expandtab = true

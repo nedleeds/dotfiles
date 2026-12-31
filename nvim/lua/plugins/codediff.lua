@@ -83,5 +83,6 @@ vim.api.nvim_create_autocmd("User", {
 })
 
 vim.keymap.set("n", "<leader>dv", "<Cmd>CodeDiff<CR>", { desc = "Review Git changes" })
+vim.keymap.set("n", "<leader>di", "<Cmd>CodeDiff file HEAD --inline<CR>", { desc = "Review current file inline against HEAD" })
 vim.keymap.set("n", "<leader>dh", "<Cmd>CodeDiff history %<CR>", { desc = "Review file history" })
 vim.keymap.set("n", "<leader>dH", "<Cmd>CodeDiff history<CR>", { desc = "Review repository history" })

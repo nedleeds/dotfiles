@@ -1,1 +1,3 @@
 /nvim-pack-lock.json
+/scripts/fixtures/lsp/smoke-rust/Cargo.lock
+/scripts/fixtures/lsp/smoke-rust/target/

@@ -13,6 +13,7 @@
 ## Step 1. Editor basics
 
 - Leader: `Space`. System clipboard, four-space indents, relative line numbers.
+- Pause after a key prefix such as `Space` or `g` to see available shortcuts. `Space ?` lists global and buffer-local Normal-mode shortcuts. Scroll with `Ctrl-d/u`.
 - Cursor line follows focus or the Quickfix preview.
 - Smart-case search. `Esc` / `Ctrl-[`: clear search highlights.
 
@@ -90,6 +91,7 @@
 ### `codediff.nvim`
 
 - `Space d v`: review changes. `j/k`: preview files.
+- `Space d i`: review the current file inline against `HEAD`.
 - `Ctrl-n/p`: next/previous hunk. `Ctrl-d/u`: move one line.
 - `Ctrl-h/l`: switch diff sides and align the cursor.
 - `-`: stage/unstage file. `Space h s/u`: stage/unstage hunk. `gS`: switch views.
@@ -134,6 +136,12 @@
 
 ### `nvim-lspconfig`
 
+On macOS, Mason installs the Lua, Rust, Python (Pyright and Ruff), TypeScript/JavaScript, JSON, and C/C++ servers on startup. Use `:Mason` to see installation status. Neovim prefers Mason's binaries and can use servers already on `PATH` while packages install.
+
+#### Manual installation
+
+On other platforms, Neovim uses servers available on `PATH`. The same tools can also be installed manually on macOS.
+
 - Lua: install `lua-language-server` (macOS: `brew install lua-language-server`).
 - Rust: install `rust-analyzer` (`rustup component add rust-analyzer`).
 - Python: `uv tool install "pyright[nodejs]"` (types) and `uv tool install ruff` (lint).
@@ -141,13 +149,13 @@
 - JSON / JSONC: `npm install -g vscode-langservers-extracted`.
 - C / C++: install `clangd`. On macOS, run `brew install llvm` and add `$(brew --prefix llvm)/bin` to `PATH`.
   Use `compile_commands.json` for project flags and includes.
-- Servers on `PATH` attach automatically. Check with `:checkhealth vim.lsp`. No Mason required.
+- Check active servers with `:checkhealth vim.lsp`.
 
 | Key | Action |
 | --- | --- |
 | `K` | Hover |
-| `gd` | Jump to a definition or preview multiple results in Quickfix |
-| `grr` | Preview references; prefer the current line if listed |
+| `gd` / `Space g d` | Jump to a definition or preview multiple results in Quickfix |
+| `grr` / `Space g r` | Preview references; prefer the current line if listed |
 | `grn` / `gra` | Rename / code action |
 | `Ctrl-n/p` | Browse Quickfix previews or completion items |
 | `[d` / `]d` | Previous / next diagnostic |
