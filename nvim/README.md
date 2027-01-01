@@ -90,7 +90,7 @@
 ### `codediff.nvim`
 
 - `Space d v`: review changes. `j/k`: preview files.
-- `Space d i`: review the current file inline against `HEAD`.
+- `Space d i`: toggle the current file's inline diff against `HEAD`. In the review tab, switch between inline and side-by-side layouts.
 - `Ctrl-n/p`: next/previous hunk. `Ctrl-d/u`: move one line.
 - `Ctrl-h/l`: switch diff sides and align the cursor.
 - `-`: stage/unstage file. `Space h s/u`: stage/unstage hunk. `gS`: switch views.
